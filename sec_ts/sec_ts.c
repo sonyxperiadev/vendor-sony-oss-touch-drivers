@@ -2368,6 +2368,8 @@ static int sec_ts_probe(struct i2c_client *client)
 	ts_dup = ts;
 	ts->probe_done = true;
 
+	schedule_delayed_work(&ts->after_work.start, 0);
+
 	input_info(true, &ts->client->dev, "%s: done\n", __func__);
 	input_log_fix();
 
@@ -2956,6 +2958,8 @@ static void sec_ts_remove(struct i2c_client *client)
 	struct sec_ts_data *ts = i2c_get_clientdata(client);
 
 	input_info(true, &ts->client->dev, "%s\n", __func__);
+
+	cancel_delayed_work_sync(&ts->after_work.start);
 
 #ifdef USE_SELF_TEST_WORK
 	cancel_delayed_work_sync(&ts->work_read_info);
