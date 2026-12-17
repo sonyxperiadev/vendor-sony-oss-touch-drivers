@@ -1,0 +1,30 @@
+load("//build/kernel/kleaf:kernel.bzl", "ddk_headers")
+load(":touch.bzl", "define_touch")
+
+package(
+    default_visibility = ["//visibility:public"],
+)
+
+ddk_headers(
+    name = "focaltech_headers",
+    hdrs = glob([
+        "focaltech_touch/**/*.h",
+        "focaltech_touch/**/*.i",
+    ]),
+)
+
+ddk_headers(
+    name = "lxs_headers",
+    hdrs = glob([
+        "lxs_ts/*.h",
+    ]),
+)
+
+ddk_headers(
+    name = "sec_headers",
+    hdrs = glob([
+        "sec_ts/include/*.h",
+    ]),
+)
+
+define_touch()
